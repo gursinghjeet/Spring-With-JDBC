@@ -38,5 +38,20 @@ public class EmployeeRepo {
 
         System.out.println("Employee Added in the DB-Row Affected: " + update);
     }
+    public List<Employee> findAll() {
+        String sql = "Select * from employee";
+        RowMapper<Employee> rowMapper = (rs, rowNum) -> {
 
+                Employee e = new Employee();
+                e.setEid(rs.getInt("empid"));
+                e.setEname(rs.getString("ename"));
+                e.setEsalary(rs.getString("esalary"));
+                e.setEdepartment(rs.getString("department"));
+                return e;
+
+            };
+
+        List<Employee> allRows = jdbc.query(sql,rowMapper);
+        return allRows;
+    }
 }

@@ -20,7 +20,9 @@ public class DemoSpringJdbcApplication {
 
 		EmployeeService employeeService = context.getBean(EmployeeService.class);
 
-		employeeService.addEmployee(e);
+		//employeeService.addEmployee(e);
+
+		employeeService.findAllEmployees();
 
 	}
 }
